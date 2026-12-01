@@ -60,7 +60,7 @@ current_player = "white"
 
 #INITIALISER L'ECHIQUIER
 board = [[None for _ in range(8)] for _ in range(8)]
-
+#zegfui<Z
 #SELECTED PLAYER
 selected_piece = None
 selected_pos = None
