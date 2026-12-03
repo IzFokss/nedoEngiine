@@ -77,8 +77,8 @@ def init_echiquier():
         board[0][1] = Chesspieces("black", "bishop", "ressources/pieces/bB.png")
         board[7][1] = Chesspieces("white", "knight", "ressources/pieces/wB.png")
         # CAVALIERS
-        board[0][2] = Chesspieces("black", "knight", "ressources/pieces/bN.png")
-        board[7][2] = Chesspieces("white", "knight", "ressources/pieces/wN.png")
+        board[0][2] = board[0][6] = Chesspieces("black", "knight", "ressources/pieces/bN.png")
+        board[7][2] = board[7][6] = Chesspieces("white", "knight", "ressources/pieces/wN.png")
     # ROIS
-        board[0] parniex fessier
+        board[]
     # DAMES
