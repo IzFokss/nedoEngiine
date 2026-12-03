@@ -1,35 +1,37 @@
-import pygame as py 
+import pygame as py
 import sys
 
-
-#IMAGE
+# IMAGE
 ICON = py.image.load('ressources/icon.png')
 
-#COULEURS
-BLANC = (255,255,255)
-NOIR = (0,0,0)
-MARRON = (139,69,19)
-JAUNE = (255,255,0)
-theme_BLEU_BANC = ((218,223,226),(139,160,171))
-theme_MARRON_BEIGE = ((235,213,179),(179,136,100))
+# COULEURS
+BLANC = (255, 255, 255)
+NOIR = (0, 0, 0)
+MARRON = (139, 69, 19)
+JAUNE = (255, 255, 0)
+theme_BLEU_BANC = ((218, 223, 226), (139, 160, 171))
+theme_MARRON_BEIGE = ((235, 213, 179), (179, 136, 100))
 
-
-#TAILLE
+# TAILLE
 HAUTEUR = 1000
 LARGEUR = 1400
-TAILLE_CASE = 100 
+TAILLE_CASE = 100
 
-scr = py.display.set_mode((LARGEUR,HAUTEUR))
+scr = py.display.set_mode((LARGEUR, HAUTEUR))
 py.display.set_icon(ICON)
 scr.fill(BLANC)
 
+
 def dessiner_echiquier(fenetre):
-    for ligne in range(1,9):
-        for colonne in range(1,9):
+    for ligne in range(1, 9):
+        for colonne in range(1, 9):
             py.draw.rect(fenetre,
-            theme_BLEU_BANC[0] if (ligne + colonne) % 2 == 0 else theme_BLEU_BANC[1], (100*colonne, 100*ligne, TAILLE_CASE, TAILLE_CASE))
-            
+                         theme_BLEU_BANC[0] if (ligne + colonne) % 2 == 0 else theme_BLEU_BANC[1],
+                         (100 * colonne, 100 * ligne, TAILLE_CASE, TAILLE_CASE))
+
     py.display.flip()
+
+
 jouer = True
 
 while jouer:
@@ -39,33 +41,44 @@ while jouer:
             sys.exit()
     dessiner_echiquier(scr)
 
-  
-
     py.display.update()
 
 
-
-
-#CHESS PIECE CLASS
+# CHESS PIECE CLASS
 class Chesspieces:
-    def __init__(self,color,categorie,image):
-        self.color = color 
+    def __init__(self, color, categorie, image):
+        self.color = color
         self.categorie = categorie
         self.image = py.image.load(image)
-        self.image = py.transform.scale(self.image,(TAILLE_CASE,TAILLE_CASE))
+        self.image = py.transform.scale(self.image, (TAILLE_CASE, TAILLE_CASE))
         self.has_moved = False
 
-#JOUEUR
+
+# JOUEUR
 current_player = "white"
 
-#INITIALISER L'ECHIQUIER
+# INITIALISER L'ECHIQUIER
 board = [[None for _ in range(8)] for _ in range(8)]
 
-#SELECTED PLAYER
+# SELECTED PLAYER
 selected_piece = None
 selected_pos = None
+
+
 def init_echiquier():
-    #PIONS
+    # PIONS
     for col in range(8):
-        board[1][col] = Chesspieces("black","pawn","ressources/pieces/bP.png")
-        board[6][col] = Chesspieces("white","pawn","ressources/pieces/wP.png")
+        board[1][col] = Chesspieces("black", "pawn", "ressources/pieces/bP.png")
+        board[6][col] = Chesspieces("white", "pawn", "ressources/pieces/wP.png")
+        # TOURS
+        board[0][0] = Chesspieces("black", "rook", "ressources/pieces/bR.png")
+        board[7][7] = Chesspieces("white", "rook", "ressources/pieces/wR.png")
+        # FOUS
+        board[0][1] = Chesspieces("black", "bishop", "ressources/pieces/bB.png")
+        board[7][1] = Chesspieces("white", "knight", "ressources/pieces/wB.png")
+        # CAVALIERS
+        board[0][2] = Chesspieces("black", "knight", "ressources/pieces/bN.png")
+        board[7][2] = Chesspieces("white", "knight", "ressources/pieces/wN.png")
+    # ROIS
+
+    # DAMES
