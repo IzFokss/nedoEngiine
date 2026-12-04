@@ -31,6 +31,18 @@ def dessiner_echiquier(fenetre):
 
     py.display.flip()
 
+# CHESS PIECE CLASS
+class Chesspieces:
+    def __init__(self, color, categorie, image):
+        self.color = color
+        self.categorie = categorie
+        self.image = py.image.load(image)
+        self.image = py.transform.scale(self.image, (TAILLE_CASE, TAILLE_CASE))
+        self.has_moved = False
+
+
+
+
 
 jouer = True
 
@@ -44,41 +56,3 @@ while jouer:
     py.display.update()
 
 
-# CHESS PIECE CLASS
-class Chesspieces:
-    def __init__(self, color, categorie, image):
-        self.color = color
-        self.categorie = categorie
-        self.image = py.image.load(image)
-        self.image = py.transform.scale(self.image, (TAILLE_CASE, TAILLE_CASE))
-        self.has_moved = False
-
-
-# JOUEUR
-current_player = "white"
-
-# INITIALISER L'ECHIQUIER
-board = [[None for _ in range(8)] for _ in range(8)]
-
-# SELECTED PLAYER
-selected_piece = None
-selected_pos = None
-
-
-def init_echiquier():
-    # PIONS
-    for col in range(8):
-        board[1][col] = Chesspieces("black", "pawn", "ressources/pieces/bP.png")
-        board[6][col] = Chesspieces("white", "pawn", "ressources/pieces/wP.png")
-        # TOURS
-        board[0][0] = Chesspieces("black", "rook", "ressources/pieces/bR.png")
-        board[7][7] = Chesspieces("white", "rook", "ressources/pieces/wR.png")
-        # FOUS
-        board[0][1] = Chesspieces("black", "bishop", "ressources/pieces/bB.png")
-        board[7][1] = Chesspieces("white", "knight", "ressources/pieces/wB.png")
-        # CAVALIERS
-        board[0][2] = board[0][6] = Chesspieces("black", "knight", "ressources/pieces/bN.png")
-        board[7][2] = board[7][6] = Chesspieces("white", "knight", "ressources/pieces/wN.png")
-    # ROIS
-        board[]
-    # DAMES
