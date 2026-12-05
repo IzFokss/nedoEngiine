@@ -42,7 +42,7 @@ class Chesspieces:
 
 
 
-
+board = [[None for _ in range(8)] for _ in range(8) ]
 
 jouer = True
 
