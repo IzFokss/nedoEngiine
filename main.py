@@ -24,8 +24,6 @@ NOIR = (0, 0, 0)
 MARRON = (139, 69, 19)
 JAUNE = (255, 255, 0)
 
-#dfehfoizehoifze ezfiuezhfizehfizefez
-
 theme_BLEU_BANC = ((218, 223, 226), (139, 160, 171))
 theme_MARRON_BEIGE = ((235, 213, 179), (179, 136, 100))
 
@@ -119,4 +117,4 @@ if __name__ == "__main__":
     main()
 
 
-#Salut les copains ceci est un test
+#Salut les copains ceci est un test 
